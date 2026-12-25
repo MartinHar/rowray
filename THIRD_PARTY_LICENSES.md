@@ -2,7 +2,7 @@
 
 Rowray (freeware, © Martin Harutyunyan, see LICENSE) is built with the open-source crates below.
 Each license text is followed by the crates it covers. Generated with `cargo about` from
-`about.toml` / `about.hbs` for the shipped app (`rowray-app`); regenerate when dependencies change.
+`packaging/licenses/` for the shipped app (`rowray-app`); regenerate when dependencies change.
 
 Fonts bundled by egui (`epaint_default_fonts`: Ubuntu-Light, Hack, NotoEmoji, emoji-icon-font)
 are licensed under the SIL Open Font License 1.1 and the Ubuntu Font Licence 1.0 (below).
@@ -1288,7 +1288,7 @@ Used by:
 - ab_glyph 0.2.32
 - ab_glyph_rasterizer 0.1.10
 - accesskit_winit 0.34.2
-- owned_ttf_parser 0.25.1
+- owned_ttf_parser 0.25.3
 - spirv 0.4.0+sdk-1.4.341.0
 
 ```text
@@ -5575,10 +5575,10 @@ Used by:
 - rustix 1.1.6
 - rustversion 1.0.23
 - send_wrapper 0.6.0
-- serde 1.0.229
-- serde_core 1.0.229
-- serde_derive 1.0.229
-- serde_json 1.0.154
+- serde 1.0.230
+- serde_core 1.0.230
+- serde_derive 1.0.230
+- serde_json 1.0.157
 - serde_repr 0.1.21
 - simd_cesu8 1.2.0
 - smol_str 0.2.2

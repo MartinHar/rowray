@@ -18,8 +18,9 @@ Only the latest release gets security fixes.
 
 ## Good to know
 
-- Rowray opens files read-only, makes no network requests and has no telemetry; your files
-  stay on your computer.
+- Rowray opens files read-only and changes one only when you turn on Edit and save (the
+  previous version is kept as `name.bak`). It makes no network requests and has no
+  telemetry; your files stay on your computer.
 - Release builds are **not signed** with an Apple Developer ID or a Windows code-signing
   certificate. Download Rowray only from the official
   [Releases page](https://github.com/MartinHar/rowray/releases) and check the files against

@@ -14,7 +14,10 @@ is kept as `name.bak`.
 **[Download Rowray for Windows or macOS](https://github.com/MartinHar/rowray/releases/latest)** ·
 free · no account · no internet connection needed
 
-![Rowray comparing two 1 GB files: 2 000 differences in 5 million rows, old and new values side by side](images/screenshot.png)
+> **Note:** this page shows the **next version**. The current download, 1.3.0, has an older look
+> and doesn't have the new column filters yet.
+
+![Rowray comparing two files of 200,000 rows side by side: 1,319 differences, with changed, added and removed rows in colour](images/screenshot.png)
 
 ## Why Rowray
 
@@ -34,6 +37,9 @@ free · no account · no internet connection needed
 - **A health check for any CSV.** One click finds broken rows, unclosed quotes, invalid
   characters, spaces around values, blank lines, mixed line endings and duplicate column
   names, and profiles every column.
+- **Filter by clicking.** Every column title has a filter: tick values from a list with row
+  counts, set a range of numbers or dates, or paste a list of IDs. Or right-click a cell to
+  show only its value, or hide it.
 - **Edit without fear.** Change cells, rows and columns with undo, then save: rows you
   didn't touch are written back byte for byte, in the file's own encoding, and the old file
   is kept as `name.bak`. Review every change before saving; unsaved edits come back after a
@@ -45,10 +51,11 @@ free · no account · no internet connection needed
 
 ### View, search, sort and filter
 
-![The grid with the amount column selected: exact totals in the status bar](images/grid.png)
+![The grid filtered to two symbols, with the amount column selected: the filter in words above the grid, exact totals in the status bar](images/grid.png)
 
 - Opens files up to 1 GB: the first rows show at once while the rest is indexed in the
-  background, with progress and Cancel. Several files open in tabs.
+  background, with progress and Cancel. Open files are listed in the sidebar, with the
+  columns of the one shown.
 - Detects the delimiter (`,` `;` tab `|`), the encoding (UTF-8, UTF-16, Windows-1252) and the
   header row, with manual overrides in the status bar.
 - A grid that stays smooth on millions of rows: frozen header, freeze columns, resize, move,
@@ -57,8 +64,18 @@ free · no account · no internet connection needed
   the cell pane shows the full value.
 - Broken rows (wrong number of fields, a quote never closed) are marked and kept, never
   dropped.
-- Sort by one or more columns (numbers, dates, text) and filter by conditions; the file
-  itself is never reordered.
+- Sort by one or more columns (numbers, dates, text); the file itself is never reordered.
+
+![The filter of the symbol column: its values with row counts, two of them ticked](images/filter.png)
+
+- **Filter from a column's title.** Tick values (each with its row count), set *From* and *To*
+  for numbers or dates, look for text, or paste a list of values. Rows change as you choose.
+- **Filter from a cell.** Right-click it: *Show only* this value, *Hide* it, or keep what is
+  above or below it.
+- The filter reads in words above the grid, such as `currency is USD or EUR`. Click it to
+  change it, × to remove it; *Undo filter* goes back one step. *Advanced* has regular
+  expressions, match case, and rows that pass any of the conditions.
+- Cells a number or date filter can't read are counted and shown, never dropped silently.
 
 ![Search for "settlement": 4 659 matching cells, highlighted in the grid and listed with the text around them](images/search.png)
 
@@ -85,19 +102,22 @@ free · no account · no internet connection needed
 - Options: ignore case, spaces around values, numbers written differently, and a numeric
   tolerance (absolute or percent).
 - Duplicate and empty keys and columns in only one file are reported before you start.
-- Results: changed, added, removed and same rows, old → new values in one table, filters by
-  status or column, next / previous difference, and a ruler showing where the differences
-  are.
+- Results in two views: **Side by side**, with A at the left and B at the right, or **One
+  table**, with the old value struck through next to the new one. Filter by status or column,
+  go to the next or previous difference, and see where they are on a ruler.
+- To compare a file that is already open, right-click it in the sidebar → *Compare with…*.
 - Save a **report**: an HTML file that opens offline in any browser (ready to attach to a
   ticket) or a CSV of every difference.
 - **Saved comparisons**: keep the key, mapping and options under a name and run them on new
   files.
 
-### Health check and column profile
+![The same comparison as one table: a changed date shows the old value struck through, then the new one](images/compare-table.png)
 
-![Health of a file: seven findings with Show rows, and a profile of every column](images/health.png)
+### File check and column profile
 
-- One click checks the whole file: wrong field counts, unclosed quotes, invalid characters,
+![The Checks page of a file: seven findings with Show rows, and a profile of every column](images/health.png)
+
+- **Checks** reads the whole file: wrong field counts, unclosed quotes, invalid characters,
   values with spaces at the ends, empty rows, blank lines, mixed line endings, duplicate or
   empty column names. **Show rows** shows exactly the rows of each finding.
 - A profile of every column: type, empty, unique, duplicated, min and max. Click an empty
@@ -106,7 +126,8 @@ free · no account · no internet connection needed
 ### Copy and export
 
 - Copy cells as TSV for Excel, or as CSV, JSON or a Markdown table for Jira; export the rows
-  shown to a new CSV file, with optional protection against spreadsheet formulas.
+  shown to a new CSV file, with optional protection against spreadsheet formulas. Rowray
+  warns when copied or exported values look like formulas a spreadsheet could run.
 
 ### Light and dark
 
@@ -117,12 +138,13 @@ features, accounts, telemetry.
 
 ## Editing
 
-Files always open read-only. Turn on **Edit** for a tab (`Mod+E`) to change it; nothing is
-written until you save.
+Files always open read-only. Double-click a cell, or turn on **Edit** for a file (`Mod+E`), to
+change it; nothing is written until you save.
 
-- **Cells.** Double-click a cell, press Enter or F2, or just start typing. Enter, Tab and
+- **Cells.** Double-click a cell or, with Edit on, press Enter or F2, or just start typing. Enter, Tab and
   Shift+Tab move on, Esc cancels, Alt+Enter adds a line break, Delete clears the selection.
-  Edited cells are tinted and marked; the tab shows `•` while there are unsaved changes.
+  Edited cells are tinted and marked; the file shows `•` in the sidebar while there are
+  unsaved changes.
   Values are saved exactly as typed: `007` stays `007`.
 - **Rows.** Insert rows above or below, duplicate and delete the selected rows (keys or the
   right-click menu). A sorted or filtered view keeps the new rows in sight.
@@ -227,8 +249,8 @@ Check a download against `SHA256SUMS.txt` from the same release:
 
 | Keys | Action |
 |---|---|
-| `Mod+O` / `Mod+W` | Open a file / close the tab |
-| `Mod+1` … `Mod+9`, `Ctrl+Tab` | Switch tabs |
+| `Mod+O` / `Mod+W` | Open a file / close it |
+| `Mod+1` … `Mod+9`, `Ctrl+Tab` | Switch between open files |
 | `Mod+F` | Search |
 | `Mod+Shift+F` | Search in all open files |
 | `Enter` / `Shift+Enter`, `F3` / `Shift+F3` | Next / previous match |
