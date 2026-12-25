@@ -14,9 +14,6 @@ is kept as `name.bak`.
 **[Download Rowray for Windows or macOS](https://github.com/MartinHar/rowray/releases/latest)** ·
 free · no account · no internet connection needed
 
-> **Note:** this page shows the **next version**. The current download, 1.3.0, has an older look
-> and doesn't have the new column filters yet.
-
 ![Rowray comparing two files of 200,000 rows side by side: 1,319 differences, with changed, added and removed rows in colour](images/screenshot.png)
 
 ## Why Rowray
